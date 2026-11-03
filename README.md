@@ -4,6 +4,21 @@ This is a keyboard layout for using a US keyboard layout, and still have a way t
 
 ## Install
 
+### Hyprland (Lua config)
+
+```sh
+make install
+make reapply
+```
+
+`install` copies the layout to `/etc/xkb/symbols/no_custom` using sudo.
+`reapply` switches to `us` and back to force Hyprland to rebuild the keymap.
+After editing the layout, run both commands again.
+
+For persistence, set `input.kb_layout = 'no_custom'` in your Hyprland Lua config.
+
+### X11
+
 On Ubuntu:
 ```
 $ sudo cp no_custom /usr/share/X11/xkb/symbols/
@@ -20,10 +35,14 @@ This will reset it back to your default keyboard layout when you reboot. To make
 
 ```
 (Right) ALT + ' = æ
+        ALT + a = ä
+        ALT + o = ö
+        ALT + 5 = €
         ALT + : = ø
         ALT + [ = å
         ALT + SHIFT + ' = Æ
+        ALT + SHIFT + a = Ä
+        ALT + SHIFT + o = Ö
         ALT + SHIFT + : = Ø
         ALT + SHIFT + [ = Å
 ```
-

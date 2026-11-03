@@ -5,11 +5,14 @@ xkb_symbols "basic" {
     include "us(basic)"
 
     name[Group1]="US (Norwegian)";
-	
-	key <AD11> { [ bracketleft, braceleft, aring, Aring ] };
+
+    key <AC01> { [ a, A, adiaeresis, Adiaeresis ] };
+    key <AD09> { [ o, O, odiaeresis, Odiaeresis ] };
+    key <AD11> { [ bracketleft, braceleft, aring, Aring ] };
     key <AC10> { [ semicolon, colon, oslash, Ooblique ] };
     key <AC11> { [ apostrophe, quotedbl, ae, AE ] };
+    key <AD03> { [ e, E, eacute, Eacute] };
 
+    include "eurosign(5)"
     include "level3(ralt_switch)"
 };
-

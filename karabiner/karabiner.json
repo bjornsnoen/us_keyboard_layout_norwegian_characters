@@ -4,15 +4,38 @@
             "complex_modifications": {
                 "rules": [
                     {
-                        "description": "Caps Lock: Control in kitty, Command elsewhere",
+                        "description": "Caps Lock: Control in kitty, Command elsewhere; Caps+Cmd = Cmd+Ctrl",
                         "manipulators": [
                             {
+                                "type": "basic",
+                                "from": {
+                                    "key_code": "caps_lock",
+                                    "modifiers": {
+                                        "mandatory": [
+                                            "command"
+                                        ],
+                                        "optional": [
+                                            "any"
+                                        ]
+                                    }
+                                },
+                                "to": [
+                                    {
+                                        "key_code": "left_control",
+                                        "modifiers": [
+                                            "left_command"
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "type": "basic",
                                 "conditions": [
                                     {
+                                        "type": "frontmost_application_if",
                                         "bundle_identifiers": [
                                             "^net\\.kovidgoyal\\.kitty$"
-                                        ],
-                                        "type": "frontmost_application_if"
+                                        ]
                                     }
                                 ],
                                 "from": {
@@ -27,10 +50,39 @@
                                     {
                                         "key_code": "left_control"
                                     }
-                                ],
-                                "type": "basic"
+                                ]
                             },
                             {
+                                "type": "basic",
+                                "conditions": [
+                                    {
+                                        "type": "frontmost_application_unless",
+                                        "bundle_identifiers": [
+                                            "^net\\.kovidgoyal\\.kitty$"
+                                        ]
+                                    },
+                                    {
+                                        "type": "variable_if",
+                                        "name": "caps_as_cmd",
+                                        "value": 1
+                                    }
+                                ],
+                                "from": {
+                                    "key_code": "left_command",
+                                    "modifiers": {
+                                        "optional": [
+                                            "any"
+                                        ]
+                                    }
+                                },
+                                "to": [
+                                    {
+                                        "key_code": "left_control"
+                                    }
+                                ]
+                            },
+                            {
+                                "type": "basic",
                                 "from": {
                                     "key_code": "caps_lock",
                                     "modifiers": {
@@ -41,10 +93,23 @@
                                 },
                                 "to": [
                                     {
+                                        "set_variable": {
+                                            "name": "caps_as_cmd",
+                                            "value": 1
+                                        }
+                                    },
+                                    {
                                         "key_code": "left_command"
                                     }
                                 ],
-                                "type": "basic"
+                                "to_after_key_up": [
+                                    {
+                                        "set_variable": {
+                                            "name": "caps_as_cmd",
+                                            "value": 0
+                                        }
+                                    }
+                                ]
                             }
                         ]
                     },

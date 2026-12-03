@@ -114,6 +114,40 @@
                         ]
                     },
                     {
+                        "description": "Cmd+R: Spotlight (Cmd+Ctrl+Opt+Shift+R) unless Caps is the Cmd, so Caps+R refreshes",
+                        "manipulators": [
+                            {
+                                "type": "basic",
+                                "conditions": [
+                                    {
+                                        "type": "variable_unless",
+                                        "name": "caps_as_cmd",
+                                        "value": 1
+                                    }
+                                ],
+                                "from": {
+                                    "key_code": "r",
+                                    "modifiers": {
+                                        "mandatory": [
+                                            "command"
+                                        ]
+                                    }
+                                },
+                                "to": [
+                                    {
+                                        "key_code": "r",
+                                        "modifiers": [
+                                            "left_command",
+                                            "left_control",
+                                            "left_option",
+                                            "left_shift"
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
                         "description": "Pause: lock screen",
                         "manipulators": [
                             {
